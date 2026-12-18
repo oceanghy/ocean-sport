@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ocean-sport"
+version = "2.1.0"
+description = "通用多项目嵌入式串口调试工具箱（支持自动去噪、共享通道并发发指令、断线重连、硬件序列号绑定、十六进制抓包与崩溃地址翻译）"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "pyserial>=3.5",
+]
+
+[project.scripts]
+smon = "smon.cli:main_mon"
+sctl = "smon.cli:main_ctl"
+sports = "smon.cli:main_ports"
+
+[tool.setuptools.packages.find]
+where = ["src"]

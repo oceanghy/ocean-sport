@@ -1,0 +1,34 @@
+{
+  "name": "at-modem",
+  "description": "通用 4G / LTE / Cat.1 / Wi-Fi AT 模组调试配置示例",
+  "baud": 115200,
+  "newline": "\r\n",
+  "auto_reconnect": true,
+  "auto_log": true,
+  "noise_patterns": [
+    "^\\s*$"
+  ],
+  "tags": {
+    "err": "ERROR|FAIL|CME ERROR|CMS ERROR|NO CARRIER|TIMEOUT",
+    "net": "CGREG|CEREG|CSQ|PDP|MQTT|HTTP|DNS|IP"
+  },
+  "macros": {
+    "check": {
+      "desc": "模组基础状态一键体检（连通/信号/网络注册/时间）",
+      "steps": [
+        { "cmd": "AT", "wait": 0.6 },
+        { "cmd": "AT+CSQ", "wait": 0.8 },
+        { "cmd": "AT+CEREG?", "wait": 0.8 },
+        { "cmd": "AT+CCLK?", "wait": 0.8 }
+      ]
+    }
+  },
+  "commands": {
+    "ping": { "cmd": "AT", "desc": "连通探测", "wait": 0.6 },
+    "csq": { "cmd": "AT+CSQ", "desc": "查询信号强度", "wait": 0.8 },
+    "sim": { "cmd": "AT+CPIN?", "desc": "查询 SIM 卡状态", "wait": 0.8 },
+    "reg": { "cmd": "AT+CEREG?", "desc": "查询 LTE 网络注册状态", "wait": 0.8 },
+    "time": { "cmd": "AT+CCLK?", "desc": "查询模组实时时钟", "wait": 0.8 },
+    "info": { "cmd": "ATI", "desc": "查询模组厂商与固件版本", "wait": 0.8 }
+  }
+}

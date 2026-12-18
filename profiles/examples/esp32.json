@@ -1,0 +1,30 @@
+{
+  "name": "esp32",
+  "description": "ESP32 / 单片机串口日志调试配置示例（支持 CP210x / CH340 自动认口与崩溃地址翻译）",
+  "baud": 115200,
+  "device_prefer_by_id": [
+    "CP210",
+    "CH340"
+  ],
+  "newline": "\n",
+  "auto_reconnect": true,
+  "auto_log": true,
+  "addr_prefixes": [
+    "40",
+    "42"
+  ],
+  "noise_patterns": [
+    "^\\s*$"
+  ],
+  "highlight_patterns": [
+    "^I \\(\\d+\\)"
+  ],
+  "tags": {
+    "err": "^[EW] \\(|Guru Meditation|Backtrace|assert|panic|ERROR|FAIL",
+    "wifi": "wifi|esp_netif|dhcp|sta|ap",
+    "ble": "ble|bt|gatt|gap|nimble"
+  },
+  "commands": {
+    "help": { "cmd": "help", "desc": "查看板子内置命令行帮助", "wait": 1.0 }
+  }
+}

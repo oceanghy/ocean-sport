@@ -1,0 +1,22 @@
+{
+  "name": "generic",
+  "description": "通用嵌入式串口配置（适用于任意 STM32 / ESP32 / Linux / MCU / AT 模组）",
+  "baud": 115200,
+  "newline": "\r\n",
+  "auto_reconnect": true,
+  "auto_log": false,
+  "noise_patterns": [
+    "^\\s*$"
+  ],
+  "highlight_patterns": [],
+  "tags": {
+    "err": "ERROR|ERR\\b|FAIL|fail|PANIC|panic|HardFault|WARN|warn|timeout|assert"
+  },
+  "commands": {
+    "ping": {
+      "cmd": "AT",
+      "desc": "基础串口连通探测",
+      "wait": 0.8
+    }
+  }
+}
